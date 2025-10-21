@@ -1,0 +1,65 @@
+# main.kv
+ScreenManager:
+    id: sm
+    CameraScreen:
+        name: 'camera'
+    LogScreen:
+        name: 'log'
+
+<CameraScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        
+        # The Image widget that will display the camera feed
+        Image:
+            id: camera_image
+            allow_stretch: True
+            keep_ratio: True
+        
+        Label:
+            id: last_log_label
+            text: "Last Log: None"
+            size_hint_y: 0.1
+            font_size: '18sp'
+
+        Button:
+            text: 'View Attendance Log'
+            size_hint_y: 0.1
+            font_size: '20sp'
+            on_release:
+                app.root.current = 'log' # Switch to 'log' screen
+                app.root.transition.direction = 'left'
+
+<LogScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: '10dp'
+        spacing: '10dp'
+
+        Label:
+            text: "Attendance Log"
+            font_size: '24sp'
+            size_hint_y: 0.1
+        
+        # ScrollView to hold the log text
+        ScrollView:
+            size_hint_y: 0.8
+            GridLayout:
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                Label:
+                    id: log_text
+                    text: 'Loading logs...'
+                    font_name: 'DroidSansMono' # Use a monospaced font
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    text_size: self.width, None
+
+        Button:
+            text: 'Back to Camera'
+            size_hint_y: 0.1
+            font_size: '20sp'
+            on_release:
+                app.root.current = 'camera' # Switch back to 'camera'
+                app.root.transition.direction = 'right'
